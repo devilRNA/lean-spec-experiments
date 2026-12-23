@@ -1,6 +1,6 @@
 # DNS concurrency · Lean 4 and Python
 
-[検証記録](../../docs/dns-concurrency-experiment.md) · [Experiment notes](../../docs/dns-concurrency-experiment.en.md) · [日本語](../../README.md) · [English](../../README.en.md)
+[検証記録](../../docs/dns-concurrency-experiment.md) · [Experiment notes](../../docs/dns-concurrency-experiment.en.md) · [日本語](../../README.md) · [English](../../README.en.md) · [简体中文](../../README.zh-CN.md)
 
 ## Run from the repository root
 

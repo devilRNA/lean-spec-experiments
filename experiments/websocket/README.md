@@ -1,6 +1,6 @@
 # WebSocket · Lean 4 and TypeScript
 
-[検証記録](../../docs/websocket-experiment.md) · [Experiment notes](../../docs/websocket-experiment.en.md) · [日本語](../../README.md) · [English](../../README.en.md)
+[検証記録](../../docs/websocket-experiment.md) · [Experiment notes](../../docs/websocket-experiment.en.md) · [日本語](../../README.md) · [English](../../README.en.md) · [简体中文](../../README.zh-CN.md)
 
 ## Run from the repository root
 

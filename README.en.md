@@ -1,6 +1,6 @@
 # Finding gaps in specifications with Lean and AI
 
-[日本語](README.md) · **English**　｜　[Run WebSocket](experiments/websocket/README.md) · [Run DNS](experiments/dns-concurrency/README.md)
+[日本語](README.md) · **English** · [简体中文](README.zh-CN.md)　｜　[Run WebSocket](experiments/websocket/README.md) · [Run DNS](experiments/dns-concurrency/README.md)
 
 The requirement was “at most three consecutive retries.” I proved in Lean that `retryCount ≤ 3` held for a faulty implementation. It still issued the command for **retry number four**.
 

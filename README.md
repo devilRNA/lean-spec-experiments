@@ -1,6 +1,6 @@
 # Lean と AI で仕様の抜けを探す
 
-**日本語** · [English](README.en.md)　｜　[WebSocket の実行手順](experiments/websocket/README.md) · [DNS の実行手順](experiments/dns-concurrency/README.md)
+**日本語** · [English](README.en.md) · [简体中文](README.zh-CN.md)　｜　[WebSocket の実行手順](experiments/websocket/README.md) · [DNS の実行手順](experiments/dns-concurrency/README.md)
 
 「自動再接続は連続 3 回まで」。ところが、Lean で `retryCount ≤ 3` の証明を通過した実装が、**4 回目の再接続**を指示した。
 
