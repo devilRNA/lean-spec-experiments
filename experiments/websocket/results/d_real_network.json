@@ -1,0 +1,125 @@
+[
+  {
+    "name": "Successful handshake",
+    "log": [
+      "connect",
+      "socketOpened",
+      "helloAck",
+      "disconnect"
+    ],
+    "leanOk": true,
+    "leanViolations": [],
+    "incoherence": null,
+    "opensAfterDisconnect": 0,
+    "finalState": {
+      "connected": false,
+      "ready": false,
+      "retryWaiting": false,
+      "retryCount": 0
+    },
+    "passed": true
+  },
+  {
+    "name": "Reconnect after a server close",
+    "log": [
+      "connect",
+      "socketOpened",
+      "helloAck",
+      "socketClosed",
+      "retryTimerFired",
+      "socketOpened",
+      "helloAck",
+      "disconnect"
+    ],
+    "leanOk": true,
+    "leanViolations": [],
+    "incoherence": null,
+    "opensAfterDisconnect": 0,
+    "finalState": {
+      "connected": false,
+      "ready": false,
+      "retryWaiting": false,
+      "retryCount": 0
+    },
+    "passed": true
+  },
+  {
+    "name": "Stop after three failed retries",
+    "log": [
+      "connect",
+      "socketOpened",
+      "helloAck",
+      "socketClosed",
+      "retryTimerFired",
+      "socketClosed",
+      "retryTimerFired",
+      "socketClosed",
+      "retryTimerFired",
+      "socketClosed",
+      "disconnect"
+    ],
+    "leanOk": true,
+    "leanViolations": [],
+    "incoherence": null,
+    "opensAfterDisconnect": 0,
+    "finalState": {
+      "connected": false,
+      "ready": false,
+      "retryWaiting": false,
+      "retryCount": 0
+    },
+    "passed": true
+  },
+  {
+    "name": "Lost timer handle on disconnect",
+    "log": [
+      "connect",
+      "socketOpened",
+      "helloAck",
+      "socketClosed",
+      "disconnect",
+      "retryTimerFired",
+      "socketOpened",
+      "helloAck",
+      "disconnect"
+    ],
+    "leanOk": false,
+    "leanViolations": [
+      "#5 retryTimerFired violates noSpuriousTimer"
+    ],
+    "incoherence": "#4 after disconnect, sockets=0 (expected 0) timers=1 (expected 0)",
+    "opensAfterDisconnect": 1,
+    "finalState": {
+      "connected": false,
+      "ready": false,
+      "retryWaiting": false,
+      "retryCount": 0
+    },
+    "passed": true
+  },
+  {
+    "name": "Lost timer handle with a guarded reducer",
+    "log": [
+      "connect",
+      "socketOpened",
+      "helloAck",
+      "socketClosed",
+      "disconnect",
+      "retryTimerFired",
+      "disconnect"
+    ],
+    "leanOk": false,
+    "leanViolations": [
+      "#5 retryTimerFired violates noSpuriousTimer"
+    ],
+    "incoherence": "#4 after disconnect, sockets=0 (expected 0) timers=1 (expected 0)",
+    "opensAfterDisconnect": 0,
+    "finalState": {
+      "connected": false,
+      "ready": false,
+      "retryWaiting": false,
+      "retryCount": 0
+    },
+    "passed": true
+  }
+]

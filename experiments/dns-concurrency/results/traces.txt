@@ -1,0 +1,122 @@
+base E=1 N=2 P=4 K=1 resolvable fails in 10 steps (566 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  4. Planner generates v4 → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  5. B picks v4 after checking the marker → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:apply v4@e0
+  6. B writes v4 to e0 → latest=v4 marker=v1 records[e0=v4] deleted[] A:apply v2@e0 B:apply v4@e1
+  7. A writes v2 to e0 → latest=v4 marker=v1 records[e0=v2] deleted[] A:apply v2@e1 B:apply v4@e1
+  8. B finishes v4, marker := v4 → latest=v4 marker=v4 records[e0=v2] deleted[] A:apply v2@e1 B:clean(v4→v1)
+  9. B deletes v1 and matching records → latest=v4 marker=v4 records[e0=v2] deleted[v1] A:apply v2@e1 B:clean(v4→v2)
+  10. B deletes v2 and matching records → latest=v4 marker=v4 records[e0=empty] deleted[v1, v2] A:apply v2@e1 B:idle
+base E=1 N=2 P=4 K=1 emptyHeal fails in 11 steps (566 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  4. Planner generates v4 → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  5. B picks v4 after checking the marker → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:apply v4@e0
+  6. B writes v4 to e0 → latest=v4 marker=v1 records[e0=v4] deleted[] A:apply v2@e0 B:apply v4@e1
+  7. A writes v2 to e0 → latest=v4 marker=v1 records[e0=v2] deleted[] A:apply v2@e1 B:apply v4@e1
+  8. A finishes v2, marker := v2 → latest=v4 marker=v2 records[e0=v2] deleted[] A:idle B:apply v4@e1
+  9. B finishes v4, marker := v4 → latest=v4 marker=v4 records[e0=v2] deleted[] A:idle B:clean(v4→v1)
+  10. B deletes v1 and matching records → latest=v4 marker=v4 records[e0=v2] deleted[v1] A:idle B:clean(v4→v2)
+  11. B deletes v2 and matching records → latest=v4 marker=v4 records[e0=empty] deleted[v1, v2] A:idle B:idle
+base E=1 N=2 P=4 K=1 heal fails in 8 steps (566 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  4. B picks v3 after checking the marker → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:apply v3@e0
+  5. B writes v3 to e0 → latest=v3 marker=v1 records[e0=v3] deleted[] A:apply v2@e0 B:apply v3@e1
+  6. A writes v2 to e0 → latest=v3 marker=v1 records[e0=v2] deleted[] A:apply v2@e1 B:apply v3@e1
+  7. A finishes v2, marker := v2 → latest=v3 marker=v2 records[e0=v2] deleted[] A:idle B:apply v3@e1
+  8. B finishes v3, marker := v3 → latest=v3 marker=v3 records[e0=v2] deleted[] A:idle B:clean(v3→v1)
+base E=1 N=2 P=4 K=1 monotone fails in 6 steps (566 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  4. B picks v3 after checking the marker → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:apply v3@e0
+  5. B writes v3 to e0 → latest=v3 marker=v1 records[e0=v3] deleted[] A:apply v2@e0 B:apply v3@e1
+  6. A writes v2 to e0 → latest=v3 marker=v1 records[e0=v2] deleted[] A:apply v2@e1 B:apply v3@e1
+recheck E=1 N=2 P=4 K=1 resolvable fails in 10 steps (546 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  4. Planner generates v4 → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  5. B picks v4 after checking the marker → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:apply v4@e0
+  6. B writes v4 to e0 → latest=v4 marker=v1 records[e0=v4] deleted[] A:apply v2@e0 B:apply v4@e1
+  7. A writes v2 to e0 → latest=v4 marker=v1 records[e0=v2] deleted[] A:apply v2@e1 B:apply v4@e1
+  8. B finishes v4, marker := v4 → latest=v4 marker=v4 records[e0=v2] deleted[] A:apply v2@e1 B:clean(v4→v1)
+  9. B deletes v1 and matching records → latest=v4 marker=v4 records[e0=v2] deleted[v1] A:apply v2@e1 B:clean(v4→v2)
+  10. B deletes v2 and matching records → latest=v4 marker=v4 records[e0=empty] deleted[v1, v2] A:apply v2@e1 B:idle
+lease E=1 N=2 P=4 K=1 resolvable fails in 11 steps (1164 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle lease=A
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle lease=A
+  4. Planner generates v4 → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle lease=A
+  5. A lease expires → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  6. B picks v4 after checking the marker → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:apply v4@e0 lease=B
+  7. B writes v4 to e0 → latest=v4 marker=v1 records[e0=v4] deleted[] A:apply v2@e0 B:apply v4@e1 lease=B
+  8. A writes v2 to e0 → latest=v4 marker=v1 records[e0=v2] deleted[] A:apply v2@e1 B:apply v4@e1 lease=B
+  9. B finishes v4, marker := v4 → latest=v4 marker=v4 records[e0=v2] deleted[] A:apply v2@e1 B:clean(v4→v1) lease=B
+  10. B deletes v1 and matching records → latest=v4 marker=v4 records[e0=v2] deleted[v1] A:apply v2@e1 B:clean(v4→v2) lease=B
+  11. B deletes v2 and matching records → latest=v4 marker=v4 records[e0=empty] deleted[v1, v2] A:apply v2@e1 B:idle
+refcheck E=1 N=2 P=4 K=1 noDangling fails in 10 steps (564 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  4. Planner generates v4 → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  5. B picks v4 after checking the marker → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:apply v4@e0
+  6. B writes v4 to e0 → latest=v4 marker=v1 records[e0=v4] deleted[] A:apply v2@e0 B:apply v4@e1
+  7. B finishes v4, marker := v4 → latest=v4 marker=v4 records[e0=v4] deleted[] A:apply v2@e0 B:clean(v4→v1)
+  8. B deletes v1 and matching records → latest=v4 marker=v4 records[e0=v4] deleted[v1] A:apply v2@e0 B:clean(v4→v2)
+  9. B deletes v2 and matching records → latest=v4 marker=v4 records[e0=v4] deleted[v1, v2] A:apply v2@e0 B:idle
+  10. A writes v2 to e0 → latest=v4 marker=v4 records[e0=v2] deleted[v1, v2] A:apply v2@e1 B:idle
+lockNoExpiry E=1 N=2 P=4 K=1 healStall fails in 2 steps (58 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle lease=A
+base E=2 N=2 P=4 K=1 resolvable fails in 11 steps (1408 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1 e1=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1 e1=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1 e1=v1] deleted[] A:apply v2@e0 B:idle
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1 e1=v1] deleted[] A:apply v2@e0 B:idle
+  4. Planner generates v4 → latest=v4 marker=v1 records[e0=v1 e1=v1] deleted[] A:apply v2@e0 B:idle
+  5. B picks v4 after checking the marker → latest=v4 marker=v1 records[e0=v1 e1=v1] deleted[] A:apply v2@e0 B:apply v4@e0
+  6. B writes v4 to e0 → latest=v4 marker=v1 records[e0=v4 e1=v1] deleted[] A:apply v2@e0 B:apply v4@e1
+  7. A writes v2 to e0 → latest=v4 marker=v1 records[e0=v2 e1=v1] deleted[] A:apply v2@e1 B:apply v4@e1
+  8. B writes v4 to e1 → latest=v4 marker=v1 records[e0=v2 e1=v4] deleted[] A:apply v2@e1 B:apply v4@e2
+  9. B finishes v4, marker := v4 → latest=v4 marker=v4 records[e0=v2 e1=v4] deleted[] A:apply v2@e1 B:clean(v4→v1)
+  10. B deletes v1 and matching records → latest=v4 marker=v4 records[e0=v2 e1=v4] deleted[v1] A:apply v2@e1 B:clean(v4→v2)
+  11. B deletes v2 and matching records → latest=v4 marker=v4 records[e0=empty e1=v4] deleted[v1, v2] A:apply v2@e1 B:idle
+base E=1 N=2 P=5 K=1 emptyHealNew holds in 1808 states
+baseReplace E=1 N=2 P=5 K=1 emptyHealNew fails in 10 steps (1808 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  4. Planner generates v4 → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  5. B picks v4 after checking the marker → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:apply v4@e0
+  6. B writes v4 to e0 → latest=v4 marker=v1 records[e0=v4] deleted[] A:apply v2@e0 B:apply v4@e1
+  7. A writes v2 to e0 → latest=v4 marker=v1 records[e0=v2] deleted[] A:apply v2@e1 B:apply v4@e1
+  8. B finishes v4, marker := v4 → latest=v4 marker=v4 records[e0=v2] deleted[] A:apply v2@e1 B:clean(v4→v1)
+  9. B deletes v1 and matching records → latest=v4 marker=v4 records[e0=v2] deleted[v1] A:apply v2@e1 B:clean(v4→v2)
+  10. B deletes v2 and matching records → latest=v4 marker=v4 records[e0=empty] deleted[v1, v2] A:apply v2@e1 B:idle
+baseActive E=1 N=2 P=5 K=1 emptyHealNew fails in 10 steps (1771 states)
+  0. initial → latest=v1 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  1. Planner generates v2 → latest=v2 marker=v1 records[e0=v1] deleted[] A:idle B:idle
+  2. A picks v2 after checking the marker → latest=v2 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  3. Planner generates v3 → latest=v3 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  4. Planner generates v4 → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:idle
+  5. B picks v4 after checking the marker → latest=v4 marker=v1 records[e0=v1] deleted[] A:apply v2@e0 B:apply v4@e0
+  6. B writes v4 to e0 → latest=v4 marker=v1 records[e0=v4] deleted[] A:apply v2@e0 B:apply v4@e1
+  7. A writes v2 to e0 → latest=v4 marker=v1 records[e0=v2] deleted[] A:apply v2@e1 B:apply v4@e1
+  8. B finishes v4, marker := v4 → latest=v4 marker=v4 records[e0=v2] deleted[] A:apply v2@e1 B:clean(v4→v1)
+  9. B deletes v1 and matching records → latest=v4 marker=v4 records[e0=v2] deleted[v1] A:apply v2@e1 B:clean(v4→v2)
+  10. B deletes v2 and matching records → latest=v4 marker=v4 records[e0=empty] deleted[v1, v2] A:apply v2@e1 B:idle

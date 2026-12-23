@@ -1,0 +1,42 @@
+proposed properties: 9
+  . reference  p_disconnect_releases_resources
+  . reference  p_handshake_order
+  . reference  p_reconnect_only_via_timer
+  . reference  cl_resource_coherence
+  . reference  cl_env_assumptions_discharged
+  . reference  cl_handshake
+  . reference  cl_retry_bound
+  . reference  cl_retry_obligation
+  . reference  cl_disconnect_stops
+
+m01_disconnect_keeps_retry [bug] killed by 3: [p_disconnect_releases_resources, cl_retry_bound, cl_disconnect_stops]
+m02_disconnect_no_cancel [bug] killed by 5: [p_disconnect_releases_resources, cl_resource_coherence, cl_env_assumptions_discharged, cl_retry_bound, cl_disconnect_stops]
+m03_retry_boundary_gt [bug] killed by 1: [cl_retry_bound]
+m04_retry_boundary_early [bug] killed by 1: [cl_retry_obligation]
+m05_never_retry [bug] killed by 1: [cl_retry_obligation]
+m06_connect_no_cancel [bug] killed by 4: [cl_resource_coherence, cl_env_assumptions_discharged, cl_retry_bound, cl_disconnect_stops]
+m07_ack_no_reset_count [bug] killed by 1: [cl_retry_obligation]
+m08_disconnect_no_close [bug] killed by 5: [p_disconnect_releases_resources, cl_resource_coherence, cl_env_assumptions_discharged, cl_handshake, cl_disconnect_stops]
+m09_connect_keeps_count [bug] killed by 1: [cl_retry_obligation]
+m10_hello_when_disconnected [bug] killed by 0: []
+m11_disconnect_effect_order [equivalent?] killed by 0: []
+m12_timer_guarded [benign] killed by 0: []
+
+--- reviewer's reducers × our 13 properties ---
+bugNoCancelOnDisconnect: fails 3: [N1_disconnect_cancels_retry, N2_resource_coherent, N3_stays_off_physical]
+bugNoCloseOnDisconnect: fails 2: [N1b_disconnect_closes_socket, N2_resource_coherent]
+bugConnectNoCancel: fails 2: [N2_resource_coherent, N3_stays_off_physical]
+bugConnectLeaksSocket: fails 1: [N2_resource_coherent]
+bugReadyOnOpen: fails 0: []
+bugNoHello: fails 0: []
+bugImmediateReconnect: fails 1: [N4_retry_when_budget_left]
+bugForgetSchedule: fails 2: [N2_resource_coherent, N4_retry_when_budget_left]
+bugNeverRetry: fails 2: [N4_retry_when_budget_left, N5_server_down_exact]
+bugTwoRetries: fails 2: [N4_retry_when_budget_left, N5_server_down_exact]
+bugNeverCount: fails 1: [N5_server_down_exact]
+bugResetOnOpen: fails 0: []
+bugNoResetOnReady: fails 1: [N6_ack_resets_count]
+okGuardedTimer: fails 0: []
+okConnectOrder: fails 0: []
+okConnectRestarts: fails 0: []
+okCountOnFire: fails 1: [A1_inv_preserved]

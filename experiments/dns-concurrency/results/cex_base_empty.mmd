@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant Planner
+  participant A as Enactor A
+  participant B as Enactor B
+  participant DNS as DNS
+  Planner->>Planner: generate v2
+  A->>DNS: read marker v1, pick v2
+  Planner->>Planner: generate v3
+  Planner->>Planner: generate v4
+  B->>DNS: read marker v1, pick v4
+  B->>DNS: write e0 := v4
+  Note over DNS: e0=v4
+  A->>DNS: write e0 := v2
+  Note over DNS: e0=v2
+  B->>DNS: marker := v4
+  B->>DNS: delete v1 and matching records
+  Note over DNS: e0=v2
+  B->>DNS: delete v2 and matching records
+  Note over DNS: e0=empty

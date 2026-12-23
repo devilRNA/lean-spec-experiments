@@ -1,0 +1,1345 @@
+{
+  "B1": {
+    "stateUpper": 32,
+    "pairUpper": 192,
+    "edgeCount": 60,
+    "edges": [
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "connect",
+        "from": 0,
+        "legal": true,
+        "to": 1,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "disconnect",
+        "from": 0,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "socketOpened",
+        "from": 0,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 0,
+        "legal": false,
+        "to": 0,
+        "violations": [
+          "noAckWhileDisconnected"
+        ]
+      },
+      {
+        "effects": [],
+        "event": "socketClosed",
+        "from": 0,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 0,
+        "legal": false,
+        "to": 1,
+        "violations": [
+          "noSpuriousTimer"
+        ]
+      },
+      {
+        "effects": [],
+        "event": "connect",
+        "from": 1,
+        "legal": true,
+        "to": 1,
+        "violations": []
+      },
+      {
+        "effects": [
+          "closeSocket"
+        ],
+        "event": "disconnect",
+        "from": 1,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [
+          "sendHello"
+        ],
+        "event": "socketOpened",
+        "from": 1,
+        "legal": true,
+        "to": 1,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 1,
+        "legal": true,
+        "to": 2,
+        "violations": []
+      },
+      {
+        "effects": [
+          "scheduleRetry"
+        ],
+        "event": "socketClosed",
+        "from": 1,
+        "legal": true,
+        "to": 3,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 1,
+        "legal": false,
+        "to": 1,
+        "violations": [
+          "noSpuriousTimer"
+        ]
+      },
+      {
+        "effects": [],
+        "event": "connect",
+        "from": 2,
+        "legal": true,
+        "to": 2,
+        "violations": []
+      },
+      {
+        "effects": [
+          "closeSocket"
+        ],
+        "event": "disconnect",
+        "from": 2,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [
+          "sendHello"
+        ],
+        "event": "socketOpened",
+        "from": 2,
+        "legal": true,
+        "to": 2,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 2,
+        "legal": true,
+        "to": 2,
+        "violations": []
+      },
+      {
+        "effects": [
+          "scheduleRetry"
+        ],
+        "event": "socketClosed",
+        "from": 2,
+        "legal": true,
+        "to": 3,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 2,
+        "legal": false,
+        "to": 1,
+        "violations": [
+          "noSpuriousTimer"
+        ]
+      },
+      {
+        "effects": [
+          "cancelRetry",
+          "openSocket"
+        ],
+        "event": "connect",
+        "from": 3,
+        "legal": true,
+        "to": 1,
+        "violations": []
+      },
+      {
+        "effects": [
+          "cancelRetry"
+        ],
+        "event": "disconnect",
+        "from": 3,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "socketOpened",
+        "from": 3,
+        "legal": true,
+        "to": 3,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 3,
+        "legal": false,
+        "to": 3,
+        "violations": [
+          "noAckWhileDisconnected"
+        ]
+      },
+      {
+        "effects": [],
+        "event": "socketClosed",
+        "from": 3,
+        "legal": true,
+        "to": 3,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 3,
+        "legal": true,
+        "to": 4,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "connect",
+        "from": 4,
+        "legal": true,
+        "to": 4,
+        "violations": []
+      },
+      {
+        "effects": [
+          "closeSocket"
+        ],
+        "event": "disconnect",
+        "from": 4,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [
+          "sendHello"
+        ],
+        "event": "socketOpened",
+        "from": 4,
+        "legal": true,
+        "to": 4,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 4,
+        "legal": true,
+        "to": 2,
+        "violations": []
+      },
+      {
+        "effects": [
+          "scheduleRetry"
+        ],
+        "event": "socketClosed",
+        "from": 4,
+        "legal": true,
+        "to": 5,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 4,
+        "legal": false,
+        "to": 4,
+        "violations": [
+          "noSpuriousTimer"
+        ]
+      },
+      {
+        "effects": [
+          "cancelRetry",
+          "openSocket"
+        ],
+        "event": "connect",
+        "from": 5,
+        "legal": true,
+        "to": 1,
+        "violations": []
+      },
+      {
+        "effects": [
+          "cancelRetry"
+        ],
+        "event": "disconnect",
+        "from": 5,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "socketOpened",
+        "from": 5,
+        "legal": true,
+        "to": 5,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 5,
+        "legal": false,
+        "to": 5,
+        "violations": [
+          "noAckWhileDisconnected"
+        ]
+      },
+      {
+        "effects": [],
+        "event": "socketClosed",
+        "from": 5,
+        "legal": true,
+        "to": 5,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 5,
+        "legal": true,
+        "to": 6,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "connect",
+        "from": 6,
+        "legal": true,
+        "to": 6,
+        "violations": []
+      },
+      {
+        "effects": [
+          "closeSocket"
+        ],
+        "event": "disconnect",
+        "from": 6,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [
+          "sendHello"
+        ],
+        "event": "socketOpened",
+        "from": 6,
+        "legal": true,
+        "to": 6,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 6,
+        "legal": true,
+        "to": 2,
+        "violations": []
+      },
+      {
+        "effects": [
+          "scheduleRetry"
+        ],
+        "event": "socketClosed",
+        "from": 6,
+        "legal": true,
+        "to": 7,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 6,
+        "legal": false,
+        "to": 6,
+        "violations": [
+          "noSpuriousTimer"
+        ]
+      },
+      {
+        "effects": [
+          "cancelRetry",
+          "openSocket"
+        ],
+        "event": "connect",
+        "from": 7,
+        "legal": true,
+        "to": 1,
+        "violations": []
+      },
+      {
+        "effects": [
+          "cancelRetry"
+        ],
+        "event": "disconnect",
+        "from": 7,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "socketOpened",
+        "from": 7,
+        "legal": true,
+        "to": 7,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 7,
+        "legal": false,
+        "to": 7,
+        "violations": [
+          "noAckWhileDisconnected"
+        ]
+      },
+      {
+        "effects": [],
+        "event": "socketClosed",
+        "from": 7,
+        "legal": true,
+        "to": 7,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 7,
+        "legal": true,
+        "to": 8,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "connect",
+        "from": 8,
+        "legal": true,
+        "to": 8,
+        "violations": []
+      },
+      {
+        "effects": [
+          "closeSocket"
+        ],
+        "event": "disconnect",
+        "from": 8,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [
+          "sendHello"
+        ],
+        "event": "socketOpened",
+        "from": 8,
+        "legal": true,
+        "to": 8,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 8,
+        "legal": true,
+        "to": 2,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "socketClosed",
+        "from": 8,
+        "legal": true,
+        "to": 9,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 8,
+        "legal": false,
+        "to": 8,
+        "violations": [
+          "noSpuriousTimer"
+        ]
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "connect",
+        "from": 9,
+        "legal": true,
+        "to": 1,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "disconnect",
+        "from": 9,
+        "legal": true,
+        "to": 0,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "socketOpened",
+        "from": 9,
+        "legal": true,
+        "to": 9,
+        "violations": []
+      },
+      {
+        "effects": [],
+        "event": "helloAck",
+        "from": 9,
+        "legal": false,
+        "to": 9,
+        "violations": [
+          "noAckWhileDisconnected"
+        ]
+      },
+      {
+        "effects": [],
+        "event": "socketClosed",
+        "from": 9,
+        "legal": true,
+        "to": 9,
+        "violations": []
+      },
+      {
+        "effects": [
+          "openSocket"
+        ],
+        "event": "retryTimerFired",
+        "from": 9,
+        "legal": false,
+        "to": 8,
+        "violations": [
+          "noSpuriousTimer"
+        ]
+      }
+    ],
+    "legalEdgeCount": 48,
+    "legallyReachableCount": 10,
+    "maxRetries": 3,
+    "model": "fixed",
+    "stateCount": 10,
+    "states": [
+      {
+        "id": 0,
+        "legallyReachable": true,
+        "path": [],
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        }
+      },
+      {
+        "id": 1,
+        "legallyReachable": true,
+        "path": [
+          "connect"
+        ],
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        }
+      },
+      {
+        "id": 2,
+        "legallyReachable": true,
+        "path": [
+          "connect",
+          "helloAck"
+        ],
+        "state": {
+          "connected": true,
+          "ready": true,
+          "retryCount": 0,
+          "retryWaiting": false
+        }
+      },
+      {
+        "id": 3,
+        "legallyReachable": true,
+        "path": [
+          "connect",
+          "socketClosed"
+        ],
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 1,
+          "retryWaiting": true
+        }
+      },
+      {
+        "id": 4,
+        "legallyReachable": true,
+        "path": [
+          "connect",
+          "socketClosed",
+          "retryTimerFired"
+        ],
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 1,
+          "retryWaiting": false
+        }
+      },
+      {
+        "id": 5,
+        "legallyReachable": true,
+        "path": [
+          "connect",
+          "socketClosed",
+          "retryTimerFired",
+          "socketClosed"
+        ],
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 2,
+          "retryWaiting": true
+        }
+      },
+      {
+        "id": 6,
+        "legallyReachable": true,
+        "path": [
+          "connect",
+          "socketClosed",
+          "retryTimerFired",
+          "socketClosed",
+          "retryTimerFired"
+        ],
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 2,
+          "retryWaiting": false
+        }
+      },
+      {
+        "id": 7,
+        "legallyReachable": true,
+        "path": [
+          "connect",
+          "socketClosed",
+          "retryTimerFired",
+          "socketClosed",
+          "retryTimerFired",
+          "socketClosed"
+        ],
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 3,
+          "retryWaiting": true
+        }
+      },
+      {
+        "id": 8,
+        "legallyReachable": true,
+        "path": [
+          "connect",
+          "socketClosed",
+          "retryTimerFired",
+          "socketClosed",
+          "retryTimerFired",
+          "socketClosed",
+          "retryTimerFired"
+        ],
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 3,
+          "retryWaiting": false
+        }
+      },
+      {
+        "id": 9,
+        "legallyReachable": true,
+        "path": [
+          "connect",
+          "socketClosed",
+          "retryTimerFired",
+          "socketClosed",
+          "retryTimerFired",
+          "socketClosed",
+          "retryTimerFired",
+          "socketClosed"
+        ],
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 3,
+          "retryWaiting": false
+        }
+      }
+    ],
+    "legalEdges": 48,
+    "faultEdges": 12
+  },
+  "B2": {
+    "fixedMismatches": 0,
+    "v0Mismatches": [
+      {
+        "from": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 1,
+          "retryWaiting": true
+        },
+        "event": "disconnect",
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "effects": [
+          "cancelRetry"
+        ],
+        "legal": true,
+        "actual": {
+          "state": {
+            "connected": false,
+            "ready": false,
+            "retryCount": 0,
+            "retryWaiting": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "from": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 2,
+          "retryWaiting": true
+        },
+        "event": "disconnect",
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "effects": [
+          "cancelRetry"
+        ],
+        "legal": true,
+        "actual": {
+          "state": {
+            "connected": false,
+            "ready": false,
+            "retryCount": 0,
+            "retryWaiting": true
+          },
+          "effects": []
+        }
+      },
+      {
+        "from": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 3,
+          "retryWaiting": true
+        },
+        "event": "disconnect",
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "effects": [
+          "cancelRetry"
+        ],
+        "legal": true,
+        "actual": {
+          "state": {
+            "connected": false,
+            "ready": false,
+            "retryCount": 0,
+            "retryWaiting": true
+          },
+          "effects": []
+        }
+      }
+    ],
+    "guardedMismatches": [
+      {
+        "from": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "event": "retryTimerFired",
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "effects": [
+          "openSocket"
+        ],
+        "legal": false,
+        "actual": {
+          "state": {
+            "connected": false,
+            "ready": false,
+            "retryCount": 0,
+            "retryWaiting": false
+          },
+          "effects": []
+        }
+      },
+      {
+        "from": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "event": "retryTimerFired",
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "effects": [
+          "openSocket"
+        ],
+        "legal": false,
+        "actual": {
+          "state": {
+            "connected": true,
+            "ready": false,
+            "retryCount": 0,
+            "retryWaiting": false
+          },
+          "effects": []
+        }
+      },
+      {
+        "from": {
+          "connected": true,
+          "ready": true,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "event": "retryTimerFired",
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "effects": [
+          "openSocket"
+        ],
+        "legal": false,
+        "actual": {
+          "state": {
+            "connected": true,
+            "ready": true,
+            "retryCount": 0,
+            "retryWaiting": false
+          },
+          "effects": []
+        }
+      },
+      {
+        "from": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 1,
+          "retryWaiting": false
+        },
+        "event": "retryTimerFired",
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 1,
+          "retryWaiting": false
+        },
+        "effects": [
+          "openSocket"
+        ],
+        "legal": false,
+        "actual": {
+          "state": {
+            "connected": true,
+            "ready": false,
+            "retryCount": 1,
+            "retryWaiting": false
+          },
+          "effects": []
+        }
+      },
+      {
+        "from": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 2,
+          "retryWaiting": false
+        },
+        "event": "retryTimerFired",
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 2,
+          "retryWaiting": false
+        },
+        "effects": [
+          "openSocket"
+        ],
+        "legal": false,
+        "actual": {
+          "state": {
+            "connected": true,
+            "ready": false,
+            "retryCount": 2,
+            "retryWaiting": false
+          },
+          "effects": []
+        }
+      },
+      {
+        "from": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 3,
+          "retryWaiting": false
+        },
+        "event": "retryTimerFired",
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 3,
+          "retryWaiting": false
+        },
+        "effects": [
+          "openSocket"
+        ],
+        "legal": false,
+        "actual": {
+          "state": {
+            "connected": true,
+            "ready": false,
+            "retryCount": 3,
+            "retryWaiting": false
+          },
+          "effects": []
+        }
+      },
+      {
+        "from": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 3,
+          "retryWaiting": false
+        },
+        "event": "retryTimerFired",
+        "state": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 3,
+          "retryWaiting": false
+        },
+        "effects": [
+          "openSocket"
+        ],
+        "legal": false,
+        "actual": {
+          "state": {
+            "connected": false,
+            "ready": false,
+            "retryCount": 3,
+            "retryWaiting": false
+          },
+          "effects": []
+        }
+      }
+    ],
+    "domainChecked": 192,
+    "coverageLegalOnly": {
+      "file": "reducer.ts",
+      "total": 22,
+      "covered": 21,
+      "arms": [
+        {
+          "line": 7,
+          "kind": "case",
+          "label": "case 'connect'",
+          "count": 10
+        },
+        {
+          "line": 8,
+          "kind": "if-then",
+          "label": "if (s.connected)",
+          "count": 5
+        },
+        {
+          "line": 8,
+          "kind": "if-implicit-else",
+          "label": "not (s.connected)",
+          "count": 5
+        },
+        {
+          "line": 10,
+          "kind": "cond-true",
+          "label": "s.retryWaiting ?",
+          "count": 3
+        },
+        {
+          "line": 10,
+          "kind": "cond-false",
+          "label": "s.retryWaiting :",
+          "count": 2
+        },
+        {
+          "line": 13,
+          "kind": "case",
+          "label": "case 'disconnect'",
+          "count": 10
+        },
+        {
+          "line": 15,
+          "kind": "if-then",
+          "label": "if (s.connected)",
+          "count": 5
+        },
+        {
+          "line": 15,
+          "kind": "if-implicit-else",
+          "label": "not (s.connected)",
+          "count": 5
+        },
+        {
+          "line": 16,
+          "kind": "if-then",
+          "label": "if (s.retryWaiting)",
+          "count": 3
+        },
+        {
+          "line": 16,
+          "kind": "if-implicit-else",
+          "label": "not (s.retryWaiting)",
+          "count": 7
+        },
+        {
+          "line": 19,
+          "kind": "case",
+          "label": "case 'socketOpened'",
+          "count": 10
+        },
+        {
+          "line": 20,
+          "kind": "cond-true",
+          "label": "s.connected ?",
+          "count": 5
+        },
+        {
+          "line": 20,
+          "kind": "cond-false",
+          "label": "s.connected :",
+          "count": 5
+        },
+        {
+          "line": 21,
+          "kind": "case",
+          "label": "case 'helloAck'",
+          "count": 5
+        },
+        {
+          "line": 22,
+          "kind": "if-then",
+          "label": "if (!s.connected)",
+          "count": 0
+        },
+        {
+          "line": 22,
+          "kind": "if-implicit-else",
+          "label": "not (!s.connected)",
+          "count": 5
+        },
+        {
+          "line": 25,
+          "kind": "case",
+          "label": "case 'socketClosed'",
+          "count": 10
+        },
+        {
+          "line": 26,
+          "kind": "if-then",
+          "label": "if (!s.connected)",
+          "count": 5
+        },
+        {
+          "line": 26,
+          "kind": "if-implicit-else",
+          "label": "not (!s.connected)",
+          "count": 5
+        },
+        {
+          "line": 27,
+          "kind": "if-then",
+          "label": "if (s.retryCount >= MAX_RETRIES)",
+          "count": 1
+        },
+        {
+          "line": 27,
+          "kind": "if-implicit-else",
+          "label": "not (s.retryCount >= MAX_RETRIES)",
+          "count": 4
+        },
+        {
+          "line": 36,
+          "kind": "case",
+          "label": "case 'retryTimerFired'",
+          "count": 3
+        }
+      ],
+      "uncovered": [
+        {
+          "line": 22,
+          "kind": "if-then",
+          "label": "if (!s.connected)",
+          "count": 0
+        }
+      ]
+    },
+    "coverageAllEdges": {
+      "file": "reducer.ts",
+      "total": 22,
+      "covered": 22,
+      "arms": [
+        {
+          "line": 7,
+          "kind": "case",
+          "label": "case 'connect'",
+          "count": 10
+        },
+        {
+          "line": 8,
+          "kind": "if-then",
+          "label": "if (s.connected)",
+          "count": 5
+        },
+        {
+          "line": 8,
+          "kind": "if-implicit-else",
+          "label": "not (s.connected)",
+          "count": 5
+        },
+        {
+          "line": 10,
+          "kind": "cond-true",
+          "label": "s.retryWaiting ?",
+          "count": 3
+        },
+        {
+          "line": 10,
+          "kind": "cond-false",
+          "label": "s.retryWaiting :",
+          "count": 2
+        },
+        {
+          "line": 13,
+          "kind": "case",
+          "label": "case 'disconnect'",
+          "count": 10
+        },
+        {
+          "line": 15,
+          "kind": "if-then",
+          "label": "if (s.connected)",
+          "count": 5
+        },
+        {
+          "line": 15,
+          "kind": "if-implicit-else",
+          "label": "not (s.connected)",
+          "count": 5
+        },
+        {
+          "line": 16,
+          "kind": "if-then",
+          "label": "if (s.retryWaiting)",
+          "count": 3
+        },
+        {
+          "line": 16,
+          "kind": "if-implicit-else",
+          "label": "not (s.retryWaiting)",
+          "count": 7
+        },
+        {
+          "line": 19,
+          "kind": "case",
+          "label": "case 'socketOpened'",
+          "count": 10
+        },
+        {
+          "line": 20,
+          "kind": "cond-true",
+          "label": "s.connected ?",
+          "count": 5
+        },
+        {
+          "line": 20,
+          "kind": "cond-false",
+          "label": "s.connected :",
+          "count": 5
+        },
+        {
+          "line": 21,
+          "kind": "case",
+          "label": "case 'helloAck'",
+          "count": 10
+        },
+        {
+          "line": 22,
+          "kind": "if-then",
+          "label": "if (!s.connected)",
+          "count": 5
+        },
+        {
+          "line": 22,
+          "kind": "if-implicit-else",
+          "label": "not (!s.connected)",
+          "count": 5
+        },
+        {
+          "line": 25,
+          "kind": "case",
+          "label": "case 'socketClosed'",
+          "count": 10
+        },
+        {
+          "line": 26,
+          "kind": "if-then",
+          "label": "if (!s.connected)",
+          "count": 5
+        },
+        {
+          "line": 26,
+          "kind": "if-implicit-else",
+          "label": "not (!s.connected)",
+          "count": 5
+        },
+        {
+          "line": 27,
+          "kind": "if-then",
+          "label": "if (s.retryCount >= MAX_RETRIES)",
+          "count": 1
+        },
+        {
+          "line": 27,
+          "kind": "if-implicit-else",
+          "label": "not (s.retryCount >= MAX_RETRIES)",
+          "count": 4
+        },
+        {
+          "line": 36,
+          "kind": "case",
+          "label": "case 'retryTimerFired'",
+          "count": 10
+        }
+      ],
+      "uncovered": []
+    }
+  },
+  "B3": {
+    "p10": 0.000019051973784484066,
+    "p10Legal": 0.000041,
+    "p20": 0.00038097051780883184,
+    "p20Legal": 0.0008196806885554242,
+    "tracesFor95": 157239,
+    "tracesFor95Legal": 73066,
+    "seedsHit": 0,
+    "seedsHitLegal": 2,
+    "seedsAllEdges": 0,
+    "avgEdges": 27.491
+  },
+  "B4": {
+    "generatedDomainMismatches": 0,
+    "generatedEdgeMismatches": 0,
+    "outOfDomainRejected": true,
+    "max5": {
+      "states": 14,
+      "edges": 84,
+      "rows": 288,
+      "generatedMismatches": 0,
+      "handwrittenMismatches": 2
+    }
+  }
+}

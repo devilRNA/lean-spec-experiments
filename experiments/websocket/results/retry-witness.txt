@@ -1,0 +1,11 @@
+step  event             retryCount  automatic opens
+   1  connect           0           0
+   2  socketClosed      1           0
+   3  retryTimerFired   1           1
+   4  socketOpened      0           1
+   5  socketClosed      1           1
+   6  retryTimerFired   1           2
+   7  socketClosed      2           2
+   8  retryTimerFired   2           3
+   9  socketClosed      3           3
+  10  retryTimerFired   3           4  <-- retry limit exceeded

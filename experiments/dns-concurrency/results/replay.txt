@@ -1,0 +1,6 @@
+design -> B writes v4 -> A attempts v2 -> delete v1 -> delete v2 -> B attempts v5
+base -> v4 -> v2 -> v2 -> empty -> v5
+recheck -> v4 -> v2 -> v2 -> empty -> v5
+cas -> v4 -> v4 -> v4 -> v4 -> v5
+baseReplace -> v4 -> v2 -> v2 -> empty -> blocked at Dns.Act.write 1 5 0
+baseActive -> v4 -> v2 -> v2 -> empty -> blocked at Dns.Act.pick 1 5

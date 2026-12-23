@@ -1,0 +1,21 @@
+step  actor    action    latest  marker    e0   e1
+   1  planner  gen       v1     v0      v0   v0
+   2  E0       pick      v1     v0      v0   v0
+   3  planner  gen       v2     v0      v0   v0
+   4  planner  gen       v3     v0      v0   v0
+   5  E1       pick      v3     v0      v0   v0
+   6  E1       write     v3     v0      v3   v0
+   7  E0       write     v3     v0      v1   v0
+   8  E1       write     v3     v0      v1   v3
+   9  E0       write     v3     v0      v1   v1
+  10  E0       finish    v3     v1      v1   v1
+  11  E0       clean     v3     v1      v1   v1
+  12  E1       finish    v3     v3      v1   v1
+  13  E1       clean     v3     v3       ∅    ∅
+Allow one new plan after the original terminal state
+  14  planner  gen       v4     v3       ∅    ∅
+  15  E0       pick      v4     v3       ∅    ∅
+  16  E0       write     v4     v3      v4    ∅
+  17  E0       write     v4     v3      v4   v4
+  18  E0       finish    v4     v4      v4   v4
+  19  E0       clean     v4     v4      v4   v4

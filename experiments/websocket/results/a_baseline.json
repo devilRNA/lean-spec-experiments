@@ -1,0 +1,499 @@
+{
+  "A1": {
+    "proofFailsOnV0": true,
+    "leanMessage": "experiments/DesignBugV0.lean:12:55: error: unsolved goals\ns : WsState\n⊢ s.retryWaiting = false"
+  },
+  "A2": {
+    "seed": 1,
+    "v0Mismatch": {
+      "trace": 2,
+      "step": 6,
+      "event": "disconnect",
+      "expected": {
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "effects": [
+          "cancelRetry"
+        ]
+      },
+      "actual": {
+        "state": {
+          "connected": false,
+          "ready": false,
+          "retryWaiting": true,
+          "retryCount": 0
+        },
+        "effects": []
+      }
+    },
+    "fixedPass": true
+  },
+  "A4": {
+    "file": "reducer.ts",
+    "total": 22,
+    "covered": 21,
+    "arms": [
+      {
+        "line": 7,
+        "kind": "case",
+        "label": "case 'connect'",
+        "count": 42
+      },
+      {
+        "line": 8,
+        "kind": "if-then",
+        "label": "if (s.connected)",
+        "count": 17
+      },
+      {
+        "line": 8,
+        "kind": "if-implicit-else",
+        "label": "not (s.connected)",
+        "count": 25
+      },
+      {
+        "line": 10,
+        "kind": "cond-true",
+        "label": "s.retryWaiting ?",
+        "count": 1
+      },
+      {
+        "line": 10,
+        "kind": "cond-false",
+        "label": "s.retryWaiting :",
+        "count": 24
+      },
+      {
+        "line": 13,
+        "kind": "case",
+        "label": "case 'disconnect'",
+        "count": 42
+      },
+      {
+        "line": 15,
+        "kind": "if-then",
+        "label": "if (s.connected)",
+        "count": 21
+      },
+      {
+        "line": 15,
+        "kind": "if-implicit-else",
+        "label": "not (s.connected)",
+        "count": 21
+      },
+      {
+        "line": 16,
+        "kind": "if-then",
+        "label": "if (s.retryWaiting)",
+        "count": 7
+      },
+      {
+        "line": 16,
+        "kind": "if-implicit-else",
+        "label": "not (s.retryWaiting)",
+        "count": 35
+      },
+      {
+        "line": 19,
+        "kind": "case",
+        "label": "case 'socketOpened'",
+        "count": 21
+      },
+      {
+        "line": 20,
+        "kind": "cond-true",
+        "label": "s.connected ?",
+        "count": 10
+      },
+      {
+        "line": 20,
+        "kind": "cond-false",
+        "label": "s.connected :",
+        "count": 11
+      },
+      {
+        "line": 21,
+        "kind": "case",
+        "label": "case 'helloAck'",
+        "count": 31
+      },
+      {
+        "line": 22,
+        "kind": "if-then",
+        "label": "if (!s.connected)",
+        "count": 15
+      },
+      {
+        "line": 22,
+        "kind": "if-implicit-else",
+        "label": "not (!s.connected)",
+        "count": 16
+      },
+      {
+        "line": 25,
+        "kind": "case",
+        "label": "case 'socketClosed'",
+        "count": 29
+      },
+      {
+        "line": 26,
+        "kind": "if-then",
+        "label": "if (!s.connected)",
+        "count": 14
+      },
+      {
+        "line": 26,
+        "kind": "if-implicit-else",
+        "label": "not (!s.connected)",
+        "count": 15
+      },
+      {
+        "line": 27,
+        "kind": "if-then",
+        "label": "if (s.retryCount >= MAX_RETRIES)",
+        "count": 0
+      },
+      {
+        "line": 27,
+        "kind": "if-implicit-else",
+        "label": "not (s.retryCount >= MAX_RETRIES)",
+        "count": 15
+      },
+      {
+        "line": 36,
+        "kind": "case",
+        "label": "case 'retryTimerFired'",
+        "count": 35
+      }
+    ],
+    "uncovered": [
+      {
+        "line": 27,
+        "kind": "if-then",
+        "label": "if (s.retryCount >= MAX_RETRIES)",
+        "count": 0
+      }
+    ]
+  },
+  "A3": [
+    {
+      "reducer": "fixed",
+      "faults": {},
+      "log": [
+        {
+          "type": "connect"
+        },
+        {
+          "type": "socketOpened"
+        },
+        {
+          "type": "helloAck"
+        },
+        {
+          "type": "socketClosed"
+        },
+        {
+          "type": "disconnect"
+        }
+      ],
+      "leanCheck": {
+        "events": 5,
+        "finalState": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "model": "fixed",
+        "ok": true,
+        "violations": []
+      },
+      "leanCheckAsOwnModel": {
+        "events": 5,
+        "finalState": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "model": "fixed",
+        "ok": true,
+        "violations": []
+      },
+      "opensAfterDisconnect": 0,
+      "firstIncoherence": null,
+      "finalState": {
+        "connected": false,
+        "ready": false,
+        "retryWaiting": false,
+        "retryCount": 0
+      }
+    },
+    {
+      "reducer": "fixed",
+      "faults": {
+        "loseTimerHandle": true
+      },
+      "log": [
+        {
+          "type": "connect"
+        },
+        {
+          "type": "socketOpened"
+        },
+        {
+          "type": "helloAck"
+        },
+        {
+          "type": "socketClosed"
+        },
+        {
+          "type": "disconnect"
+        },
+        {
+          "type": "retryTimerFired"
+        },
+        {
+          "type": "socketOpened"
+        },
+        {
+          "type": "helloAck"
+        }
+      ],
+      "leanCheck": {
+        "events": 8,
+        "finalState": {
+          "connected": true,
+          "ready": true,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "model": "fixed",
+        "ok": false,
+        "violations": [
+          {
+            "event": "retryTimerFired",
+            "index": 5,
+            "stateBefore": {
+              "connected": false,
+              "ready": false,
+              "retryCount": 0,
+              "retryWaiting": false
+            },
+            "violated": [
+              "noSpuriousTimer"
+            ]
+          }
+        ]
+      },
+      "leanCheckAsOwnModel": {
+        "events": 8,
+        "finalState": {
+          "connected": true,
+          "ready": true,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "model": "fixed",
+        "ok": false,
+        "violations": [
+          {
+            "event": "retryTimerFired",
+            "index": 5,
+            "stateBefore": {
+              "connected": false,
+              "ready": false,
+              "retryCount": 0,
+              "retryWaiting": false
+            },
+            "violated": [
+              "noSpuriousTimer"
+            ]
+          }
+        ]
+      },
+      "opensAfterDisconnect": 1,
+      "firstIncoherence": {
+        "index": 4,
+        "event": "disconnect",
+        "detail": "sockets=0 (expected 0) timers=1 (expected 0)"
+      },
+      "finalState": {
+        "connected": true,
+        "ready": true,
+        "retryWaiting": false,
+        "retryCount": 0
+      }
+    },
+    {
+      "reducer": "guarded",
+      "faults": {
+        "loseTimerHandle": true
+      },
+      "log": [
+        {
+          "type": "connect"
+        },
+        {
+          "type": "socketOpened"
+        },
+        {
+          "type": "helloAck"
+        },
+        {
+          "type": "socketClosed"
+        },
+        {
+          "type": "disconnect"
+        },
+        {
+          "type": "retryTimerFired"
+        }
+      ],
+      "leanCheck": {
+        "events": 6,
+        "finalState": {
+          "connected": true,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "model": "fixed",
+        "ok": false,
+        "violations": [
+          {
+            "event": "retryTimerFired",
+            "index": 5,
+            "stateBefore": {
+              "connected": false,
+              "ready": false,
+              "retryCount": 0,
+              "retryWaiting": false
+            },
+            "violated": [
+              "noSpuriousTimer"
+            ]
+          }
+        ]
+      },
+      "leanCheckAsOwnModel": {
+        "events": 6,
+        "finalState": {
+          "connected": false,
+          "ready": false,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "model": "guarded",
+        "ok": false,
+        "violations": [
+          {
+            "event": "retryTimerFired",
+            "index": 5,
+            "stateBefore": {
+              "connected": false,
+              "ready": false,
+              "retryCount": 0,
+              "retryWaiting": false
+            },
+            "violated": [
+              "noSpuriousTimer"
+            ]
+          }
+        ]
+      },
+      "opensAfterDisconnect": 0,
+      "firstIncoherence": {
+        "index": 4,
+        "event": "disconnect",
+        "detail": "sockets=0 (expected 0) timers=1 (expected 0)"
+      },
+      "finalState": {
+        "connected": false,
+        "ready": false,
+        "retryWaiting": false,
+        "retryCount": 0
+      }
+    },
+    {
+      "reducer": "v0",
+      "faults": {},
+      "log": [
+        {
+          "type": "connect"
+        },
+        {
+          "type": "socketOpened"
+        },
+        {
+          "type": "helloAck"
+        },
+        {
+          "type": "socketClosed"
+        },
+        {
+          "type": "disconnect"
+        },
+        {
+          "type": "retryTimerFired"
+        },
+        {
+          "type": "socketOpened"
+        },
+        {
+          "type": "helloAck"
+        }
+      ],
+      "leanCheck": {
+        "events": 8,
+        "finalState": {
+          "connected": true,
+          "ready": true,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "model": "fixed",
+        "ok": false,
+        "violations": [
+          {
+            "event": "retryTimerFired",
+            "index": 5,
+            "stateBefore": {
+              "connected": false,
+              "ready": false,
+              "retryCount": 0,
+              "retryWaiting": false
+            },
+            "violated": [
+              "noSpuriousTimer"
+            ]
+          }
+        ]
+      },
+      "leanCheckAsOwnModel": {
+        "events": 8,
+        "finalState": {
+          "connected": true,
+          "ready": true,
+          "retryCount": 0,
+          "retryWaiting": false
+        },
+        "model": "v0",
+        "ok": true,
+        "violations": []
+      },
+      "opensAfterDisconnect": 1,
+      "firstIncoherence": null,
+      "finalState": {
+        "connected": true,
+        "ready": true,
+        "retryWaiting": false,
+        "retryCount": 0
+      }
+    }
+  ]
+}

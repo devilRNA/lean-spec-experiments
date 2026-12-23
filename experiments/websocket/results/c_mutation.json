@@ -1,0 +1,1338 @@
+{
+  "matrix": {
+    "mutants": [
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 3,
+        "kind": "bug",
+        "name": "m01_disconnect_keeps_retry",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": false,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": false,
+          "N1_disconnect_cancels_retry": false,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": true,
+          "N3_stays_off_physical": false,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": true,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Disconnect leaves the retry timer running and the flag set"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 3,
+        "kind": "bug",
+        "name": "m02_disconnect_no_cancel",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": false,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": false,
+          "N3_stays_off_physical": false,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": true,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Disconnect resets the flags but omits cancelRetry"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 1,
+        "kind": "bug",
+        "name": "m03_retry_boundary_gt",
+        "pass": {
+          "A1_inv_preserved": false,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": true,
+          "N3_stays_off_physical": true,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": false,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Change >= to > and allow one extra retry"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 1,
+        "kind": "bug",
+        "name": "m04_retry_boundary_early",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": true,
+          "N3_stays_off_physical": true,
+          "N4_retry_when_budget_left": false,
+          "N5_server_down_exact": false,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Stop one retry early"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 4,
+        "kind": "bug",
+        "name": "m05_never_retry",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": true,
+          "N3_stays_off_physical": true,
+          "N4_retry_when_budget_left": false,
+          "N5_server_down_exact": false,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Never retry after a close"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 3,
+        "kind": "bug",
+        "name": "m06_connect_no_cancel",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": false,
+          "N3_stays_off_physical": false,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": true,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Keep the pending timer on a fresh connect"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 3,
+        "kind": "bug",
+        "name": "m07_ack_no_reset_count",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": true,
+          "N3_stays_off_physical": true,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": true,
+          "N6_ack_resets_count": false,
+          "N7_connect_fresh": true
+        },
+        "summary": "Keep the retry count on helloAck"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 5,
+        "kind": "bug",
+        "name": "m08_disconnect_no_close",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": false,
+          "N2_resource_coherent": false,
+          "N3_stays_off_physical": true,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": true,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Omit closeSocket on disconnect"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 4,
+        "kind": "bug",
+        "name": "m09_connect_keeps_count",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": true,
+          "N3_stays_off_physical": true,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": true,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": false
+        },
+        "summary": "Keep the retry count on a fresh connect"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 5,
+        "kind": "bug",
+        "name": "m10_hello_when_disconnected",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": false,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": true,
+          "N3_stays_off_physical": true,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": true,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Send hello even when disconnected"
+      },
+      {
+        "diffIllegalEdges": 0,
+        "diffLegalEdges": 0,
+        "kind": "equivalent?",
+        "name": "m11_disconnect_effect_order",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": true,
+          "N3_stays_off_physical": true,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": true,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Swap the order of disconnect effects"
+      },
+      {
+        "diffIllegalEdges": 7,
+        "diffLegalEdges": 0,
+        "kind": "benign",
+        "name": "m12_timer_guarded",
+        "pass": {
+          "A1_inv_preserved": true,
+          "A2_disconnect_stops_all": true,
+          "A3_sendHello_only_connected": true,
+          "A4_retry_safe_under_contract": true,
+          "N0_stays_off_under_contract": true,
+          "N1_disconnect_cancels_retry": true,
+          "N1b_disconnect_closes_socket": true,
+          "N2_resource_coherent": true,
+          "N3_stays_off_physical": true,
+          "N4_retry_when_budget_left": true,
+          "N5_server_down_exact": true,
+          "N6_ack_resets_count": true,
+          "N7_connect_fresh": true
+        },
+        "summary": "Ignore stale timers"
+      }
+    ],
+    "properties": [
+      {
+        "desc": "Every step preserves Inv",
+        "id": "A1_inv_preserved",
+        "origin": "article"
+      },
+      {
+        "desc": "Disconnect resets all state fields",
+        "id": "A2_disconnect_stops_all",
+        "origin": "article"
+      },
+      {
+        "desc": "Only a connected client can send hello",
+        "id": "A3_sendHello_only_connected",
+        "origin": "article"
+      },
+      {
+        "desc": "Under the contract a timer only opens a socket and starts disconnected",
+        "id": "A4_retry_safe_under_contract",
+        "origin": "article"
+      },
+      {
+        "desc": "Stay disconnected under the environment contract",
+        "id": "N0_stays_off_under_contract",
+        "origin": "added"
+      },
+      {
+        "desc": "Cancel pending retries on disconnect",
+        "id": "N1_disconnect_cancels_retry",
+        "origin": "added"
+      },
+      {
+        "desc": "Close an existing socket on disconnect",
+        "id": "N1b_disconnect_closes_socket",
+        "origin": "added"
+      },
+      {
+        "desc": "Match live sockets and timers to the new state",
+        "id": "N2_resource_coherent",
+        "origin": "added"
+      },
+      {
+        "desc": "Stay disconnected under the resource model",
+        "id": "N3_stays_off_physical",
+        "origin": "added"
+      },
+      {
+        "desc": "Schedule a retry while budget remains",
+        "id": "N4_retry_when_budget_left",
+        "origin": "added"
+      },
+      {
+        "desc": "With a server that always fails, stop after the first attempt and three retries",
+        "id": "N5_server_down_exact",
+        "origin": "added"
+      },
+      {
+        "desc": "An acknowledgement resets the counter and sets ready",
+        "id": "N6_ack_resets_count",
+        "origin": "added"
+      },
+      {
+        "desc": "Opening a fresh connection resets the counter",
+        "id": "N7_connect_fresh",
+        "origin": "added"
+      }
+    ],
+    "reference": {
+      "A1_inv_preserved": true,
+      "A2_disconnect_stops_all": true,
+      "A3_sendHello_only_connected": true,
+      "A4_retry_safe_under_contract": true,
+      "N0_stays_off_under_contract": true,
+      "N1_disconnect_cancels_retry": true,
+      "N1b_disconnect_closes_socket": true,
+      "N2_resource_coherent": true,
+      "N3_stays_off_physical": true,
+      "N4_retry_when_budget_left": true,
+      "N5_server_down_exact": true,
+      "N6_ack_resets_count": true,
+      "N7_connect_fresh": true
+    }
+  },
+  "tsRows": [
+    {
+      "id": "m01_disconnect_keeps_retry",
+      "origin": "hand",
+      "desc": "Disconnect leaves the retry timer running and the flag set",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 0.985,
+      "exhLegal": 3,
+      "exhAll": 3,
+      "domain": 16
+    },
+    {
+      "id": "m02_disconnect_no_cancel",
+      "origin": "hand",
+      "desc": "Disconnect resets the flags but omits cancelRetry",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 0.985,
+      "exhLegal": 3,
+      "exhAll": 3,
+      "domain": 16
+    },
+    {
+      "id": "m03_retry_boundary_gt",
+      "origin": "hand",
+      "desc": "Change >= to > and allow one extra retry",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 1,
+      "exhAll": 1,
+      "domain": 4
+    },
+    {
+      "id": "m04_retry_boundary_early",
+      "origin": "hand",
+      "desc": "Stop one retry early",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0.02,
+      "exhLegal": 1,
+      "exhAll": 1,
+      "domain": 4
+    },
+    {
+      "id": "m05_never_retry",
+      "origin": "hand",
+      "desc": "Never retry after a close",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "m06_connect_no_cancel",
+      "origin": "hand",
+      "desc": "Keep the pending timer on a fresh connect",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 0.985,
+      "exhLegal": 3,
+      "exhAll": 3,
+      "domain": 8
+    },
+    {
+      "id": "m07_ack_no_reset_count",
+      "origin": "hand",
+      "desc": "Keep the retry count on helloAck",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0.56,
+      "exhLegal": 3,
+      "exhAll": 3,
+      "domain": 12
+    },
+    {
+      "id": "m08_disconnect_no_close",
+      "origin": "hand",
+      "desc": "Omit closeSocket on disconnect",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "m09_connect_keeps_count",
+      "origin": "hand",
+      "desc": "Keep the retry count on a fresh connect",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 0.985,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "m10_hello_when_disconnected",
+      "origin": "hand",
+      "desc": "Send hello even when disconnected",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "m11_disconnect_effect_order",
+      "origin": "hand",
+      "desc": "Swap the order of disconnect effects",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 0,
+      "exhAll": 0,
+      "domain": 8
+    },
+    {
+      "id": "m12_timer_guarded",
+      "origin": "hand",
+      "desc": "Ignore stale timers",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 0,
+      "exhAll": 7,
+      "domain": 16
+    },
+    {
+      "id": "a001",
+      "origin": "auto",
+      "desc": "L8 COI: s.connected → !(s.connected)",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a002",
+      "origin": "auto",
+      "desc": "L8 CCT: s.connected → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a003",
+      "origin": "auto",
+      "desc": "L8 CCF: s.connected → false",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a004",
+      "origin": "auto",
+      "desc": "L10 COI: s.retryWaiting → !(s.retryWaiting)",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a005",
+      "origin": "auto",
+      "desc": "L10 ADL: ['cancelRetry', 'openSocket'] → ['openSocket']",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 0.985,
+      "exhLegal": 3,
+      "exhAll": 3,
+      "domain": 8
+    },
+    {
+      "id": "a006",
+      "origin": "auto",
+      "desc": "L10 ADL: ['cancelRetry', 'openSocket'] → ['cancelRetry']",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 0.985,
+      "exhLegal": 3,
+      "exhAll": 3,
+      "domain": 8
+    },
+    {
+      "id": "a007",
+      "origin": "auto",
+      "desc": "L10 ADL: ['openSocket'] → []",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 2,
+      "exhAll": 2,
+      "domain": 8
+    },
+    {
+      "id": "a008",
+      "origin": "auto",
+      "desc": "L11 PDL: connected: true, → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a009",
+      "origin": "auto",
+      "desc": "L11 PDL: ready: false, → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a010",
+      "origin": "auto",
+      "desc": "L11 PDL: retryWaiting: false, → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a011",
+      "origin": "auto",
+      "desc": "L11 PDL: retryCount: 0 → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a012",
+      "origin": "auto",
+      "desc": "L11 BLR: true → false",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a013",
+      "origin": "auto",
+      "desc": "L11 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a014",
+      "origin": "auto",
+      "desc": "L11 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a015",
+      "origin": "auto",
+      "desc": "L11 LVR: 0 → 1",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a016",
+      "origin": "auto",
+      "desc": "L15 COI: s.connected → !(s.connected)",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a017",
+      "origin": "auto",
+      "desc": "L15 CCT: s.connected → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a018",
+      "origin": "auto",
+      "desc": "L15 CCF: s.connected → false",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a019",
+      "origin": "auto",
+      "desc": "L15 SDL: effects.push('closeSocket'); → ",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 8,
+      "exhAll": 8,
+      "domain": 24
+    },
+    {
+      "id": "a020",
+      "origin": "auto",
+      "desc": "L16 COI: s.retryWaiting → !(s.retryWaiting)",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a021",
+      "origin": "auto",
+      "desc": "L16 CCT: s.retryWaiting → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 7,
+      "exhAll": 7,
+      "domain": 16
+    },
+    {
+      "id": "a022",
+      "origin": "auto",
+      "desc": "L16 CCF: s.retryWaiting → false",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 0.985,
+      "exhLegal": 3,
+      "exhAll": 3,
+      "domain": 16
+    },
+    {
+      "id": "a023",
+      "origin": "auto",
+      "desc": "L16 SDL: effects.push('cancelRetry'); → ",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 9,
+      "exhAll": 9,
+      "domain": 31
+    },
+    {
+      "id": "a024",
+      "origin": "auto",
+      "desc": "L17 PDL: connected: false, → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a025",
+      "origin": "auto",
+      "desc": "L17 PDL: ready: false, → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a026",
+      "origin": "auto",
+      "desc": "L17 PDL: retryWaiting: false, → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a027",
+      "origin": "auto",
+      "desc": "L17 PDL: retryCount: 0 → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a028",
+      "origin": "auto",
+      "desc": "L17 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a029",
+      "origin": "auto",
+      "desc": "L17 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a030",
+      "origin": "auto",
+      "desc": "L17 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a031",
+      "origin": "auto",
+      "desc": "L17 LVR: 0 → 1",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a032",
+      "origin": "auto",
+      "desc": "L20 COI: s.connected → !(s.connected)",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 10,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a033",
+      "origin": "auto",
+      "desc": "L20 ADL: ['sendHello'] → []",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a034",
+      "origin": "auto",
+      "desc": "L22 COI: !s.connected → !(!s.connected)",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 9,
+      "domain": 28
+    },
+    {
+      "id": "a035",
+      "origin": "auto",
+      "desc": "L22 CCT: !s.connected → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 14
+    },
+    {
+      "id": "a036",
+      "origin": "auto",
+      "desc": "L22 CCF: !s.connected → false",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 0,
+      "exhAll": 5,
+      "domain": 14
+    },
+    {
+      "id": "a037",
+      "origin": "auto",
+      "desc": "L22 UOD: !s.connected → s.connected",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 9,
+      "domain": 28
+    },
+    {
+      "id": "a038",
+      "origin": "auto",
+      "desc": "L23 PDL: ready: true, → ",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 8
+    },
+    {
+      "id": "a039",
+      "origin": "auto",
+      "desc": "L23 PDL: retryCount: 0 → ",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0.56,
+      "exhLegal": 3,
+      "exhAll": 3,
+      "domain": 12
+    },
+    {
+      "id": "a040",
+      "origin": "auto",
+      "desc": "L23 BLR: true → false",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a041",
+      "origin": "auto",
+      "desc": "L23 LVR: 0 → 1",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a042",
+      "origin": "auto",
+      "desc": "L26 COI: !s.connected → !(!s.connected)",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 9,
+      "exhAll": 9,
+      "domain": 31
+    },
+    {
+      "id": "a043",
+      "origin": "auto",
+      "desc": "L26 CCT: !s.connected → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a044",
+      "origin": "auto",
+      "desc": "L26 CCF: !s.connected → false",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 15
+    },
+    {
+      "id": "a045",
+      "origin": "auto",
+      "desc": "L26 UOD: !s.connected → s.connected",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 9,
+      "exhAll": 9,
+      "domain": 31
+    },
+    {
+      "id": "a046",
+      "origin": "auto",
+      "desc": "L27 COI: s.retryCount >= MAX_RETRIES → !(s.retryCount >= MAX_RETRIES)",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a047",
+      "origin": "auto",
+      "desc": "L27 CCF: s.retryCount >= MAX_RETRIES → false",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 1,
+      "exhAll": 1,
+      "domain": 4
+    },
+    {
+      "id": "a048",
+      "origin": "auto",
+      "desc": "L27 ROR: >= → <=",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a049",
+      "origin": "auto",
+      "desc": "L27 ROR: >= → <",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a050",
+      "origin": "auto",
+      "desc": "L27 ROR: >= → ===",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 0,
+      "exhAll": 0,
+      "domain": 0
+    },
+    {
+      "id": "a051",
+      "origin": "auto",
+      "desc": "L27 ROR: >= → !==",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 5,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a052",
+      "origin": "auto",
+      "desc": "L29 PDL: connected: false, → ",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 1,
+      "exhAll": 1,
+      "domain": 4
+    },
+    {
+      "id": "a053",
+      "origin": "auto",
+      "desc": "L29 PDL: ready: false, → ",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 0,
+      "exhAll": 0,
+      "domain": 2
+    },
+    {
+      "id": "a054",
+      "origin": "auto",
+      "desc": "L29 PDL: retryWaiting: false → ",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 0,
+      "exhAll": 0,
+      "domain": 2
+    },
+    {
+      "id": "a055",
+      "origin": "auto",
+      "desc": "L29 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 1,
+      "exhAll": 1,
+      "domain": 4
+    },
+    {
+      "id": "a056",
+      "origin": "auto",
+      "desc": "L29 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 1,
+      "exhAll": 1,
+      "domain": 4
+    },
+    {
+      "id": "a057",
+      "origin": "auto",
+      "desc": "L29 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": false,
+      "randRate": 0,
+      "exhLegal": 1,
+      "exhAll": 1,
+      "domain": 4
+    },
+    {
+      "id": "a058",
+      "origin": "auto",
+      "desc": "L32 PDL: connected: false, → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a059",
+      "origin": "auto",
+      "desc": "L32 PDL: ready: false, → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a060",
+      "origin": "auto",
+      "desc": "L32 PDL: retryWaiting: true, → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a061",
+      "origin": "auto",
+      "desc": "L32 PDL: retryCount: s.retryCount + 1 → ",
+      "typeRejected": true,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a062",
+      "origin": "auto",
+      "desc": "L32 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a063",
+      "origin": "auto",
+      "desc": "L32 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a064",
+      "origin": "auto",
+      "desc": "L32 BLR: true → false",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a065",
+      "origin": "auto",
+      "desc": "L32 AOR: + → -",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a066",
+      "origin": "auto",
+      "desc": "L32 LVR: 1 → 2",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a067",
+      "origin": "auto",
+      "desc": "L32 LVR: 1 → 0",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a068",
+      "origin": "auto",
+      "desc": "L33 ADL: ['scheduleRetry'] → []",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 4,
+      "exhAll": 4,
+      "domain": 12
+    },
+    {
+      "id": "a069",
+      "origin": "auto",
+      "desc": "L38 PDL: connected: true, → ",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 3,
+      "exhAll": 5,
+      "domain": 16
+    },
+    {
+      "id": "a070",
+      "origin": "auto",
+      "desc": "L38 PDL: ready: false, → ",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 0.955,
+      "exhLegal": 0,
+      "exhAll": 1,
+      "domain": 16
+    },
+    {
+      "id": "a071",
+      "origin": "auto",
+      "desc": "L38 PDL: retryWaiting: false → ",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 0.955,
+      "exhLegal": 3,
+      "exhAll": 3,
+      "domain": 16
+    },
+    {
+      "id": "a072",
+      "origin": "auto",
+      "desc": "L38 BLR: true → false",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 3,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a073",
+      "origin": "auto",
+      "desc": "L38 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 3,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a074",
+      "origin": "auto",
+      "desc": "L38 BLR: false → true",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 3,
+      "exhAll": 10,
+      "domain": 32
+    },
+    {
+      "id": "a075",
+      "origin": "auto",
+      "desc": "L38 ADL: ['openSocket'] → []",
+      "typeRejected": false,
+      "randSeed1": true,
+      "randRate": 1,
+      "exhLegal": 3,
+      "exhAll": 10,
+      "domain": 32
+    }
+  ],
+  "typeRejected": [
+    "a008",
+    "a009",
+    "a010",
+    "a011",
+    "a024",
+    "a025",
+    "a026",
+    "a027",
+    "a058",
+    "a059",
+    "a060",
+    "a061"
+  ],
+  "summary": {
+    "autoTotal": 75,
+    "autoRun": 63,
+    "killedRandSeed1": 54,
+    "killedLegal": 58,
+    "killedAll": 60,
+    "killedDomain": 62,
+    "survivorsAll": [
+      "a050 L27 ROR: >= → ===",
+      "a053 L29 PDL: ready: false, → ",
+      "a054 L29 PDL: retryWaiting: false → "
+    ]
+  }
+}

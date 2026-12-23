@@ -1,0 +1,10 @@
+name = "wscore"
+version = "0.1.0"
+defaultTargets = ["WsCore", "wscore"]
+
+[[lean_lib]]
+name = "WsCore"
+
+[[lean_exe]]
+name = "wscore"
+root = "Main"

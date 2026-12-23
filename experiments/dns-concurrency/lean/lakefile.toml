@@ -1,0 +1,10 @@
+name = "dnsrace"
+version = "0.1.0"
+defaultTargets = ["Dns", "dnscheck"]
+
+[[lean_lib]]
+name = "Dns"
+
+[[lean_exe]]
+name = "dnscheck"
+root = "Main"
